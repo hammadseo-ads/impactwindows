@@ -92,6 +92,30 @@
       "destination": "/es/florida/index.html"
     },
     {
+      "source": "/es/south-florida",
+      "destination": "/es/south-florida/index.html"
+    },
+    {
+      "source": "/es/south-florida/",
+      "destination": "/es/south-florida/index.html"
+    },
+    {
+      "source": "/south-florida/impact-windows",
+      "destination": "/south-florida/impact-windows/index.html"
+    },
+    {
+      "source": "/south-florida/impact-windows/",
+      "destination": "/south-florida/impact-windows/index.html"
+    },
+    {
+      "source": "/south-florida/impact-doors",
+      "destination": "/south-florida/impact-doors/index.html"
+    },
+    {
+      "source": "/south-florida/impact-doors/",
+      "destination": "/south-florida/impact-doors/index.html"
+    },
+    {
       "source": "/zap-test",
       "destination": "/zap-test/index.html"
     },
