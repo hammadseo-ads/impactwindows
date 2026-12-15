@@ -355,7 +355,13 @@ body.quote-open .offer-modal.peek{display:none}
 .ti-author .g-icon{margin-left:auto;color:#4285F4;font-size:15px}
 
 /* ===== Impact testing videos ===== */
-.testing-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:30px}
+/* Both clips are vertical Shorts, so the frames are 9:16. The player is 160px
+   taller than its frame: the video stays centred and fills the frame edge to
+   edge, while YouTube's title and channel name sit in the hidden strips. */
+.testing-grid{display:grid;grid-template-columns:repeat(2,minmax(0,300px));justify-content:center;gap:28px;margin-top:30px}
+.testing-grid .video-wrap{aspect-ratio:9/16;height:auto}
+.testing-grid .video-wrap iframe{transform:none;inset:auto;left:-2px;top:-80px;width:calc(100% + 4px);height:calc(100% + 160px)}
+#testing h2{text-wrap:balance}
 .testing-label{position:absolute;bottom:12px;left:12px;z-index:3;background:rgba(0,0,0,.62);backdrop-filter:blur(4px);color:#fff;font-size:12px;font-weight:700;padding:6px 12px;border-radius:20px;display:flex;align-items:center;gap:6px;pointer-events:none}
 
 /* ===== Video controls (sound + play/pause) ===== */
@@ -390,7 +396,6 @@ body.quote-open .offer-modal.peek{display:none}
   .hero-video-row{margin-bottom:20px}
   .ba-grid{grid-template-columns:1fr}
   .proj-grid,.rev-grid,.ti-grid{grid-template-columns:1fr 1fr}
-  .testing-grid{grid-template-columns:1fr}
 }
 @media(max-width:560px){
   .rev-grid,.ti-grid{grid-template-columns:1fr}
@@ -404,6 +409,7 @@ body.quote-open .offer-modal.peek{display:none}
   .hero-sub{font-size:14px;margin-top:8px}
   .hero-video-row{margin-bottom:16px}
   .video-wrap{aspect-ratio:auto;height:188px}
+  .testing-grid{grid-template-columns:min(280px,100%);gap:20px}
   /* taller testimonial photo on mobile so heads aren't cropped */
   .ti-photo{aspect-ratio:4/5}
   .trust-row{gap:16px 20px}
