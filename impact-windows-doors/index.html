@@ -1324,6 +1324,23 @@ document.querySelectorAll('form input[name="phone"], form input[name="email"]').
   el.addEventListener('input',function(){el.setCustomValidity('')});
 });
 
+// CLIENT REVIEW ONLY: opening this page with ?preview=821 shows an edited sample photo in the
+// third slider, with a note saying so. Without that link nothing changes. Remove after review.
+if(/[?&]preview=821(&|$)/.test(location.search)){
+  (function(){
+    var sec=document.getElementById('before-after');
+    var img=sec&&sec.querySelector('img[src$="/after3.webp"]');
+    if(!img) return;
+    img.src='/assets/before-after/after3-sample.webp';
+    img.alt='Edited sample photo of the same home with white grid windows';
+    var note=document.createElement('p');
+    note.className='sec-sub';
+    note.style.cssText='text-align:center;font-size:13px;margin-top:14px';
+    note.textContent='Design preview: the third "After" photo is an edited sample, to be replaced with a real project photo.';
+    sec.querySelector('.ba-grid').insertAdjacentElement('afterend',note);
+  })();
+}
+
 // BEFORE/AFTER SLIDERS
 document.querySelectorAll('[data-ba]').forEach(function(item){
   var isDown=false;
