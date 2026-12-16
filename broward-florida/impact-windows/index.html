@@ -1396,7 +1396,8 @@ a.lang-opt:hover{color:var(--accent)}
 .vr-track{display:flex;transition:transform .45s ease}
 .vr-slide{flex:0 0 100%;min-width:0;padding:0 20px;display:grid;grid-template-columns:minmax(0,1fr) 366px;gap:20px;transition:visibility .45s}
 .vr-slide[aria-hidden="true"]{visibility:hidden}
-.vr-card{background:var(--white);border:1px solid #dfe7f1;border-radius:10px;box-shadow:0 6px 18px rgba(14,44,78,.05);display:flex;align-items:center;padding:32px 40px;text-align:left}
+.vr-card{background:var(--white);border:1px solid #dfe7f1;border-radius:10px;box-shadow:0 6px 18px rgba(14,44,78,.05);display:flex;align-items:center;padding:32px 40px;text-align:left;cursor:grab;user-select:none;-webkit-user-select:none}
+.vr-card:active{cursor:grabbing}
 .vr-src{flex:0 0 auto;width:170px;text-align:center;padding-right:30px;border-right:1px solid #dfe7f1}
 .vr-src .fa-google{font-size:34px;color:var(--primary)}
 .vr-stars{color:#f9a73e;font-size:15px;letter-spacing:2px;margin:12px 0 4px;white-space:nowrap}
@@ -1616,8 +1617,8 @@ a.lang-opt:hover{color:var(--accent)}
   <div class="container">
     <div class="reveal" style="text-align:center">
       <span class="section-label">Homeowner Reviews</span>
-      <h2 class="section-title">Trusted by Thousands of Florida Families</h2>
-      <p class="section-subtitle" style="margin:0 auto">500+ five-star reviews from Florida homeowners who chose us as their impact window company.</p>
+      <h2 class="section-title">Trusted By Thousands Of Florida Families</h2>
+      <p class="section-subtitle" style="margin:0 auto">Drag the slider to see the transformation. Florida homes, expert installations.</p>
     </div>
     <div class="vr" aria-roledescription="carousel" aria-label="Homeowner video reviews">
       <div class="vr-window"><div class="vr-track">
@@ -1713,6 +1714,14 @@ document.querySelectorAll('.vr').forEach(function(box){
     var dx=e.changedTouches[0].clientX-x0, dy=e.changedTouches[0].clientY-y0; x0=null;
     if(Math.abs(dx)>45 && Math.abs(dx)>Math.abs(dy)*1.5) go(at+(dx<0?1:-1));
   },{passive:true});
+  // mouse drag on the review card
+  var m0=null;
+  track.addEventListener('mousedown',function(e){ if(e.button===0 && e.target.tagName!=='VIDEO') m0=e.clientX; });
+  document.addEventListener('mouseup',function(e){
+    if(m0===null) return;
+    var dx=e.clientX-m0; m0=null;
+    if(Math.abs(dx)>45) go(at+(dx<0?1:-1));
+  });
 });
 </script>
 
