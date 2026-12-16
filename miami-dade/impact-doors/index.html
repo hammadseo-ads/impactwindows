@@ -1417,8 +1417,11 @@ a.lang-opt:hover{color:var(--accent)}
 .vr-dot::before{content:'';display:block;width:12px;height:9px;border-radius:5px;background:#dfe7f1;transition:width .25s,background .25s}
 .vr-dot[aria-current="true"]::before{width:26px;background:var(--accent)}
 @media (max-width:900px){
-  .vr{margin-top:28px}
-  .vr-slide{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;gap:14px}
+  .vr{margin-top:28px;position:relative}
+  .vr-window{padding-bottom:20px}
+  /* the gap between the video and the text holds the arrows and dots */
+  .vr-slide{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;gap:72px}
+  .vr-nav{position:absolute;top:0;left:0;right:0;margin-top:calc(min(100%,420px) + 20px)}
   .vr-video{order:-1;max-width:420px;margin:0 auto}
   .vr-card{flex-direction:column;justify-content:center;padding:24px 20px;text-align:center}
   .vr-src{width:100%;padding:0 0 16px;border-right:0;border-bottom:1px solid #dfe7f1}
