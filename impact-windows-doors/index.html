@@ -632,7 +632,7 @@ a.lang-opt:hover{color:var(--accent)}
 <style>
 /* HURRICANE SEASON COUNTDOWN - slim bar under the header */
 .hst{background:linear-gradient(100deg,#0d2a49 0%,#173f69 55%,#0d2a49 100%);color:#fff;border-bottom:2px solid var(--accent,#d83a2e)}
-.hst[hidden]{display:none!important}
+.hst[hidden],.hst-nav[hidden]{display:none!important}
 .hst-in{max-width:1180px;margin:0 auto;padding:8px 20px;display:flex;align-items:center;justify-content:center;gap:6px 22px;flex-wrap:wrap}
 .hst-t{font-size:14px;font-weight:600;letter-spacing:.2px;white-space:nowrap}
 .hst-t .fa-hurricane{color:#ffcf6b;margin-right:6px}
@@ -640,6 +640,13 @@ a.lang-opt:hover{color:var(--accent)}
 .hst-clock{display:flex;align-items:baseline;gap:4px;font-variant-numeric:tabular-nums;white-space:nowrap}
 .hst-clock b{display:inline-block;min-width:34px;padding:2px 6px;border-radius:5px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);font-size:16px;font-weight:800;text-align:center;line-height:1.3}
 .hst-clock small{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.6px;color:rgba(255,255,255,.75);margin:0 6px 0 2px}
+.hst-nav{display:none;flex-direction:column;align-items:center;gap:4px;margin:0 auto;padding:0 12px}
+.hst-nav-t{font-size:11.5px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--navy,#245b8f);white-space:nowrap}
+.hst-nav-t .fa-hurricane,.hst-nav-t b{color:var(--accent,#d83a2e)}
+.hst-nav-c{display:flex;align-items:baseline;gap:3px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.hst-nav-c b{display:inline-block;min-width:32px;padding:2px 5px;border-radius:5px;background:#0d2a49;color:#fff;font-size:15px;font-weight:800;text-align:center;line-height:1.3}
+.hst-nav-c small{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;color:#6b7280;margin:0 6px 0 2px}
+@media (min-width:992px){.hst-nav{display:flex}.hst{display:none!important}}
 @media (max-width:760px){
   .hst-in{padding:7px 10px;gap:4px 12px}
   .hst-t{font-size:12.5px}
@@ -655,6 +662,7 @@ a.lang-opt:hover{color:var(--accent)}
 <nav class="nav">
   <div class="container nav-inner">
     <a href="#" class="logo"><img loading="lazy" decoding="async" src="/assets/logo.webp" alt="USA Home Improvement"></a>
+    <div class="hst-nav" role="timer" aria-label="Time left until the 2027 hurricane season"><span class="hst-nav-t"><i class="fas fa-hurricane" aria-hidden="true"></i> 2027 Hurricane Season starts <b>June 1</b></span><span class="hst-nav-c"><b data-u="d">00</b><small>days</small><b data-u="h">00</b><small>hrs</small><b data-u="m">00</b><small>min</small><b data-u="s">00</b><small>sec</small></span></div>
     <div class="nav-right">
       <a href="tel:8664813679" class="nav-phone"><i class="fas fa-phone-volume"></i> (866) 481-3679</a>
       <a href="#quoteCard" class="btn btn-primary nav-cta">Free Estimate</a>
@@ -673,15 +681,15 @@ a.lang-opt:hover{color:var(--accent)}
 <script>
 // counts down to 1 June 2027, midnight Florida time; the bar hides itself once the season starts
 (function(){
-  var box=document.querySelector(".hst"); if(!box) return;
-  var end=Date.UTC(2027,5,1,4,0,0), el={};
-  ["d","h","m","s"].forEach(function(k){ el[k]=box.querySelector("[data-u="+k+"]"); });
+  var boxes=[].slice.call(document.querySelectorAll(".hst,.hst-nav")); if(!boxes.length) return;
+  var end=Date.UTC(2027,5,1,4,0,0);
   function two(n){ return (n<10?"0":"")+n; }
+  function put(k,v){ boxes.forEach(function(b){ var e=b.querySelector("[data-u="+k+"]"); if(e) e.textContent=v; }); }
   function tick(){
     var s=Math.floor((end-Date.now())/1000);
-    if(s<=0){ box.hidden=true; clearInterval(t); return; }
-    el.d.textContent=Math.floor(s/86400); el.h.textContent=two(Math.floor(s%86400/3600));
-    el.m.textContent=two(Math.floor(s%3600/60)); el.s.textContent=two(s%60);
+    if(s<=0){ boxes.forEach(function(b){ b.hidden=true; }); clearInterval(t); return; }
+    put("d",Math.floor(s/86400)); put("h",two(Math.floor(s%86400/3600)));
+    put("m",two(Math.floor(s%3600/60))); put("s",two(s%60));
   }
   var t=setInterval(tick,1000); tick();
 })();
