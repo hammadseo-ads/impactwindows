@@ -1456,18 +1456,16 @@ a.lang-opt:hover{color:var(--accent)}
 @keyframes hsrSpin{to{transform:rotate(360deg)}}
 @keyframes hsrTick{0%{transform:scale(1.12);background:#fde3e4}100%{transform:scale(1);background:#fff}}
 @media (max-width:900px){
-  .hsr-in{flex-direction:column;gap:8px;padding:10px 12px 12px}
-  .hsr-msg{gap:8px}
-  .hsr-msg p{text-align:center}
-  .hsr-ico{width:30px;height:30px;font-size:16px}
-  .hsr-k{font-size:10.5px;letter-spacing:1px;padding:2px 8px;margin-bottom:3px}
-  .hsr-t{font-size:15px}
-  .hsr-sub{font-size:12px;margin-top:1px}
-  .hsr-clock{gap:5px}
-  .hsr-u{width:58px}
-  .hsr-u b{font-size:22px;padding:5px 0}
-  .hsr-u span{font-size:9.5px;margin-top:3px}
-  .hsr-colon{font-size:20px;line-height:32px}
+  .hsr-in{flex-direction:column;gap:6px;padding:7px 10px 8px}
+  .hsr-ico,.hsr-sub,.hsr-x{display:none}
+  .hsr-msg p{text-align:center;line-height:1.25}
+  .hsr-k{font-size:10px;letter-spacing:.8px;padding:2px 7px;margin:0 6px 0 0;vertical-align:middle}
+  .hsr-t{display:inline;font-size:14px;vertical-align:middle}
+  .hsr-clock{gap:4px}
+  .hsr-u{width:50px}
+  .hsr-u b{font-size:19px;padding:4px 0;border-radius:6px}
+  .hsr-u span{font-size:8.5px;margin-top:2px;letter-spacing:.6px}
+  .hsr-colon{font-size:16px;line-height:27px}
 }
 @media (prefers-reduced-motion:reduce){.hsr-ico,.hsr-ico i,.hsr-u b.tick{animation:none}}
 </style>
@@ -1507,7 +1505,7 @@ a.lang-opt:hover{color:var(--accent)}
   <div class="hsr-in">
     <div class="hsr-msg">
       <span class="hsr-ico" aria-hidden="true"><i class="fas fa-hurricane"></i></span>
-      <p><span class="hsr-k">Hurricane season is coming</span><span class="hsr-t">2027 season starts June 1</span><span class="hsr-sub">Get protected before the rush.</span></p>
+      <p><span class="hsr-k">Hurricane season<span class="hsr-x"> is coming</span></span><span class="hsr-t">2027 season starts June 1</span><span class="hsr-sub">Get protected before the rush.</span></p>
     </div>
     <div class="hsr-clock" role="timer" aria-live="off">
       <div class="hsr-u"><b data-u="d">00</b><span>Days</span></div><span class="hsr-colon" aria-hidden="true">:</span>
