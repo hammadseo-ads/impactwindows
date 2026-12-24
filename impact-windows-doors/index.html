@@ -630,35 +630,35 @@ a.lang-opt:hover{color:var(--accent)}
 @media (prefers-reduced-motion:reduce){.vr-track,.vr-slide{transition:none}}
 </style>
 <style>
-/* HURRICANE SEASON COUNTDOWN - red urgency bar right under the header */
-.hsr{position:relative;overflow:hidden;background:linear-gradient(90deg,#9e0f17 0%,#d02a2a 50%,#9e0f17 100%);color:#fff;border-bottom:3px solid #ffc93c}
+/* HURRICANE SEASON COUNTDOWN - brand navy bar with red accents, right under the header */
+.hsr{--hsr-n:var(--navy,var(--primary,#245b8f));--hsr-nd:var(--navy-d,var(--primary-dark,#1a4570));--hsr-r:var(--accent,#e2474e);position:relative;overflow:hidden;background:linear-gradient(90deg,var(--hsr-nd) 0%,var(--hsr-n) 50%,var(--hsr-nd) 100%);color:#fff;border-bottom:3px solid var(--hsr-r)}
 .hsr[hidden]{display:none!important}
 .hsr::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(-45deg,rgba(255,255,255,.05) 0 14px,transparent 14px 28px);pointer-events:none}
 .hsr-in{position:relative;max-width:1180px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:center;gap:14px 34px}
 .hsr-msg{display:flex;align-items:center;gap:14px;min-width:0}
 .hsr-msg p{margin:0;text-align:left}
-.hsr-ico{flex:0 0 auto;width:46px;height:46px;border-radius:50%;background:#fff;color:#c8202a;display:flex;align-items:center;justify-content:center;font-size:24px;animation:hsrPulse 1.8s infinite}
+.hsr-ico{flex:0 0 auto;width:46px;height:46px;border-radius:50%;background:var(--hsr-r);color:#fff;display:flex;align-items:center;justify-content:center;font-size:24px;animation:hsrPulse 1.8s infinite}
 .hsr-ico i{animation:hsrSpin 6s linear infinite}
-.hsr-k{display:block;font-size:13px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:#ffc93c}
+.hsr-k{display:inline-block;font-size:12px;font-weight:800;letter-spacing:1.3px;text-transform:uppercase;color:#fff;background:var(--hsr-r);padding:3px 10px;border-radius:4px;margin-bottom:4px}
 .hsr-t{display:block;font-size:20px;font-weight:800;line-height:1.25}
 .hsr-sub{display:block;font-size:13px;font-weight:500;color:rgba(255,255,255,.88);margin-top:2px}
 .hsr-clock{display:flex;align-items:flex-start;gap:8px;flex:0 0 auto}
 .hsr-u{width:66px;text-align:center}
-.hsr-u b{display:block;background:#fff;color:#b3151d;border-radius:8px;padding:6px 0;font-size:30px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums;box-shadow:0 4px 10px rgba(0,0,0,.25)}
+.hsr-u b{display:block;background:#fff;color:var(--hsr-r);border-radius:8px;padding:6px 0;font-size:30px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums;box-shadow:0 4px 10px rgba(0,0,0,.25)}
 .hsr-u span{display:block;margin-top:4px;font-size:10.5px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#fff}
-.hsr-colon{font-size:26px;font-weight:900;color:#ffc93c;line-height:42px}
+.hsr-colon{font-size:26px;font-weight:900;color:rgba(255,255,255,.55);line-height:42px}
 .hsr-u b.tick{animation:hsrTick .35s ease-out}
-@keyframes hsrPulse{0%{box-shadow:0 0 0 0 rgba(255,201,60,.75)}70%{box-shadow:0 0 0 14px rgba(255,201,60,0)}100%{box-shadow:0 0 0 0 rgba(255,201,60,0)}}
+@keyframes hsrPulse{0%{box-shadow:0 0 0 0 rgba(226,71,78,.8)}70%{box-shadow:0 0 0 14px rgba(226,71,78,0)}100%{box-shadow:0 0 0 0 rgba(226,71,78,0)}}
 @keyframes hsrSpin{to{transform:rotate(360deg)}}
-@keyframes hsrTick{0%{transform:scale(1.12);background:#ffe9a8}100%{transform:scale(1);background:#fff}}
+@keyframes hsrTick{0%{transform:scale(1.12);background:#fde3e4}100%{transform:scale(1);background:#fff}}
 @media (max-width:900px){
   .hsr-in{flex-direction:column;gap:8px;padding:10px 12px 12px}
   .hsr-msg{gap:8px}
   .hsr-msg p{text-align:center}
   .hsr-ico{width:30px;height:30px;font-size:16px}
-  .hsr-k{font-size:11px;letter-spacing:1px}
+  .hsr-k{font-size:10.5px;letter-spacing:1px;padding:2px 8px;margin-bottom:3px}
   .hsr-t{font-size:15px}
-  .hsr-sub{display:none}
+  .hsr-sub{font-size:12px;margin-top:1px}
   .hsr-clock{gap:5px}
   .hsr-u{width:58px}
   .hsr-u b{font-size:22px;padding:5px 0}
@@ -688,7 +688,7 @@ a.lang-opt:hover{color:var(--accent)}
   <div class="hsr-in">
     <div class="hsr-msg">
       <span class="hsr-ico" aria-hidden="true"><i class="fas fa-hurricane"></i></span>
-      <p><span class="hsr-k">Hurricane season is coming</span><span class="hsr-t">2027 season starts June 1</span><span class="hsr-sub">Impact windows are custom made and need a permit. Book before the rush.</span></p>
+      <p><span class="hsr-k">Hurricane season is coming</span><span class="hsr-t">2027 season starts June 1</span><span class="hsr-sub">Get protected before the rush.</span></p>
     </div>
     <div class="hsr-clock" role="timer" aria-live="off">
       <div class="hsr-u"><b data-u="d">00</b><span>Days</span></div><span class="hsr-colon" aria-hidden="true">:</span>
@@ -715,6 +715,7 @@ a.lang-opt:hover{color:var(--accent)}
   var t=setInterval(tick,1000); tick();
 })();
 </script>
+
 
 
 
